@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ead6bf">
+<title>REEL rishthey | Glare Click Creative</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ead6bf;color:#421622;font-family:Arial,Helvetica,sans-serif}
+.site{width:min(100%,650px);margin:0 auto;overflow:hidden;background:#ead6bf}
+.page-piece{position:relative;width:100%;line-height:0}
+.page-piece img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;display:block;padding:0;border:0;border-radius:999px;background:transparent;cursor:pointer;z-index:5}
+.hotspot:focus-visible{outline:3px solid #d6b56e;outline-offset:3px}
+.p1{left:11.5%;top:84%;width:77%;height:12%}
+.p2{left:11.5%;top:81%;width:77%;height:15%}
+.p3{left:11.5%;top:63%;width:77%;height:26%}
+.expand-panel{display:none;background:#fffdf9;padding:clamp(20px,4vw,30px) clamp(18px,6vw,54px);border-top:1px solid #e5dacb;border-bottom:1px solid #e5dacb;line-height:1.55}
+.expand-panel.open{display:block;animation:reveal .2s ease-out}
+.expand-panel p{margin:0;color:#60434a;font-size:clamp(15px,2.2vw,18px);line-height:1.65}
+.workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid #ded4c6;border-radius:24px;background:#fffaf4;padding:20px 8px}
+.workflow-item{text-align:center;padding:8px 7px;border-right:1px solid #d8cdbd}
+.workflow-item:last-child{border-right:0}
+.workflow-item span{display:block;color:#948477;font-size:clamp(10px,1.8vw,15px);letter-spacing:.1em;margin-bottom:12px}
+.workflow-item strong{display:block;color:#421622;font-size:clamp(12px,2.1vw,18px);line-height:1.35}
+.contact-link{position:absolute;display:block;background:transparent;z-index:5}
+.phone-one{left:59%;top:22%;width:34%;height:16%}
+.phone-two{left:59%;top:42%;width:34%;height:17%}
+.insta{left:25%;top:69%;width:51%;height:14%}
+@keyframes reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.workflow{padding:14px 3px;border-radius:18px}.workflow-item{padding:6px 3px}.workflow-item span{letter-spacing:.06em;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.expand-panel.open{animation:none}}
+</style>
+</head>
+<body>
+<main class="site">
+ <div class="page-piece"><img src="assets/page1.jpg" alt="REEL rishthey by Glare Click Creative cover"></div>
+
+ <div class="page-piece">
+  <img src="assets/page2_top.jpg" alt="Wedding content menu and Regular Reel Package">
+  <button class="hotspot p1" type="button" data-panel="regular-panel" aria-expanded="false" aria-controls="regular-panel" aria-label="View inclusions"></button>
+ </div>
+ <section class="expand-panel" id="regular-panel" aria-hidden="true">
+  <p>Perfect for intimate ceremonies &amp; half-day events. We capture your key moments and turn them around the same day so your feed stays live while the shaadi is still happening.</p>
+ </section>
+ <div class="page-piece"><img src="assets/page2_bottom.jpg" alt="Premium Reel Package continues"></div>
+
+ <div class="page-piece">
+  <img src="assets/page3_top.jpg" alt="Premium Reel Package">
+  <button class="hotspot p2" type="button" data-panel="premium-panel" aria-expanded="false" aria-controls="premium-panel" aria-label="See why couples love this"></button>
+ </div>
+ <section class="expand-panel" id="premium-panel" aria-hidden="true">
+  <p>Our signature package. One creator follows the couple, one captures family, friends &amp; decor. You get a cinematic highlight + 15 trending reels edited to keep your guests watching till the last shaadi spam.</p>
+ </section>
+ <div class="page-piece"><img src="assets/page3_bottom.jpg" alt="Wedding Content Creator Page Package continues"></div>
+
+ <div class="page-piece">
+  <img src="assets/page4_top.jpg" alt="Wedding Content Creator Page Package and workflow button">
+  <button class="hotspot p3" type="button" data-panel="workflow-panel" aria-expanded="false" aria-controls="workflow-panel" aria-label="How the page works"></button>
+ </div>
+ <section class="expand-panel" id="workflow-panel" aria-hidden="true">
+  <div class="workflow">
+   <div class="workflow-item"><span>MORNING</span><strong>Getting Ready<br>Stories</strong></div>
+   <div class="workflow-item"><span>CEREMONY</span><strong>Live Reels &amp;<br>BTS</strong></div>
+   <div class="workflow-item"><span>EVENING</span><strong>Highlights +<br>Party Edits</strong></div>
+  </div>
+ </section>
+ <div class="page-piece">
+  <img src="assets/page4_bottom.jpg" alt="Bookings and enquiries">
+  <a class="contact-link phone-one" href="tel:9624277359" aria-label="Call Yash Vaghela"></a>
+  <a class="contact-link phone-two" href="tel:9327667138" aria-label="Call Suraj Pal"></a>
+  <a class="contact-link insta" href="https://www.instagram.com/glareclickcreative/" target="_blank" rel="noopener" aria-label="Open Glare Click Creative Instagram"></a>
+ </div>
+</main>
+<script>
+document.querySelectorAll('button[data-panel]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const panel=document.getElementById(button.getAttribute('data-panel'));
+  const willOpen=!panel.classList.contains('open');
+  panel.classList.toggle('open',willOpen);
+  panel.setAttribute('aria-hidden',String(!willOpen));
+  button.setAttribute('aria-expanded',String(willOpen));
+  if(willOpen) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+});
+</script>
+</body>
+</html>
